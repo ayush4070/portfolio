@@ -335,6 +335,18 @@ form button{border:none;font:inherit;justify-content:center}
 #fmsg i{font-size:1.2rem}
 @media(max-width:860px){.contact{grid-template-columns:1fr;gap:28px}.row{grid-template-columns:1fr}}
 
+
+/* click-to-enquire */
+.badge{cursor:pointer;transition:border-color .3s,color .3s}.badge:hover{border-color:var(--g2);color:#fff}
+.sv[data-msg],.in[data-msg]{cursor:pointer}
+.enq{display:inline-flex;align-items:center;gap:5px;margin-top:14px;font-size:.84rem;font-weight:600;color:var(--g1);position:relative;opacity:.85;transition:gap .3s,opacity .3s}
+.sv:hover .enq,.in:hover .enq{gap:9px;opacity:1}
+.pj .acts{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.like{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:10px;border:1px solid rgba(var(--a),.35);background:rgba(var(--a),.08);color:#ecd59a;font:inherit;font-size:.8rem;font-weight:600;cursor:pointer;transition:.3s}
+.like:hover{background:linear-gradient(135deg,var(--g1),var(--g2));color:var(--ink);border-color:transparent}
+@keyframes fflash{0%{box-shadow:0 0 0 0 rgba(var(--a),.7);border-color:var(--g1)}100%{box-shadow:0 0 0 14px rgba(var(--a),0)}}
+.flash{animation:fflash 1.2s ease-out 2}
+
 /* footer */
 footer{background:#040404;border-top:1px solid var(--line);color:var(--mut);padding:48px 7vw 24px;margin-top:20px}
 .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;padding-bottom:30px;border-bottom:1px solid var(--line)}
@@ -461,7 +473,7 @@ footer ul a:hover{color:var(--g1)}
   <nav class="dnav">
     <a href="#home" class="on">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#ai">AI</a><a href="#work">Experience</a><a href="#projects">Projects</a><a href="#industries">Industries</a><a href="#contact">Contact</a>
   </nav>
-  <a href="#contact" class="hcta mag">Start a Project <i class="ri-arrow-right-up-line"></i></a>
+  <a href="#contact" class="hcta mag" data-svc="New Website" data-msg="Hi Ayush, I would like to start a new website project.&#10;&#10;About my business: &#10;Pages / features I need: &#10;Budget &amp; timeline: ">Start a Project <i class="ri-arrow-right-up-line"></i></a>
   <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
 </header>
 
@@ -483,7 +495,7 @@ footer ul a:hover{color:var(--g1)}
     <a href="#contact" style="--i:7"><i class="ri-chat-smile-2-line"></i>Contact<i class="ri-arrow-right-line ar"></i></a>
   </nav>
   <div class="dfoot" style="--i:9">
-    <a href="#contact" class="btn p">Start a Project <i class="ri-arrow-right-line"></i></a>
+    <a href="#contact" class="btn p" data-svc="New Website" data-msg="Hi Ayush, I would like to start a new website project.&#10;&#10;About my business: &#10;Pages / features I need: &#10;Budget &amp; timeline: ">Start a Project <i class="ri-arrow-right-line"></i></a>
     <a class="dct" href="mailto:ayushsaini846@gmail.com"><i class="ri-mail-line"></i>ayushsaini846@gmail.com</a>
     <a class="dct" href="tel:+918881310955"><i class="ri-phone-line"></i>+91 88813 10955</a>
     <div class="dsoc">
@@ -497,7 +509,7 @@ footer ul a:hover{color:var(--g1)}
 <!-- HERO -->
 <section id="home">
   <div>
-    <div class="badge"><span class="dot"></span> Taking new projects · Open to full-time roles</div>
+    <a href="#contact" class="badge" data-svc="Job / Hiring Opportunity" data-msg="Hi Ayush, we have a Frontend Developer opportunity that could be a great fit for you.&#10;&#10;Company: &#10;Role &amp; location: &#10;Job description link: "><span class="dot"></span> Taking new projects · Open to full-time roles <i class="ri-arrow-right-up-line"></i></a>
     <p class="hi"><i class="ri-sparkling-2-fill"></i> Hi, I'm <b>Ayush Saini</b> — Freelance Frontend Developer</p>
     <h1 class="hl" id="hl">
       <span class="ln"><span class="w"><i>Websites</i></span> <span class="w"><i>that</i></span> <span class="w"><i class="grad">grow</i></span></span><br>
@@ -507,7 +519,7 @@ footer ul a:hover{color:var(--g1)}
     <p class="desc">Frontend Developer with <b>3+ years of experience</b> crafting fast, responsive and conversion-focused websites. I work across <b>React.js, WordPress, Shopify and Wix</b>, build <b>custom admin panels</b>, and use <b>AI-assisted development</b> to deliver tailored features in a fraction of the usual time — always backed by clean code, strong performance and measurable business results.</p>
     <div class="btns">
       <a href="#projects" class="btn p mag">See My Work <i class="ri-arrow-right-line"></i></a>
-      <a href="#contact" class="btn o mag"><i class="ri-chat-3-line"></i> Let's Talk</a>
+      <a href="#contact" class="btn o mag" data-svc="Other" data-msg="Hi Ayush, I came across your portfolio and would love to have a quick chat about a project. When would be a good time to connect?"><i class="ri-chat-3-line"></i> Let's Talk</a>
     </div>
     <div class="trust">
       <div><b>15+</b><small>Websites delivered</small></div>
@@ -717,7 +729,7 @@ footer ul a:hover{color:var(--g1)}
   <div class="every rv">
     <h3><i class="ri-gift-line"></i> Every website comes with</h3>
     <div class="inc"><span><i class="ri-smartphone-line"></i>Mobile-friendly design</span><span><i class="ri-flashlight-line"></i>Fast loading</span><span><i class="ri-search-line"></i>Basic SEO setup</span><span><i class="ri-whatsapp-line"></i>WhatsApp & call buttons</span><span><i class="ri-file-list-3-line"></i>Contact / enquiry forms</span><span><i class="ri-lock-line"></i>SSL & secure hosting setup</span><span><i class="ri-map-pin-line"></i>Google Maps</span><span><i class="ri-edit-2-line"></i>Easy to update</span></div>
-    <a href="#contact" class="btn mag">Get a Website for Your Business <i class="ri-arrow-right-line"></i></a>
+    <a href="#contact" class="btn mag" data-svc="New Website" data-msg="Hi Ayush, I need a website for my business that includes a mobile-friendly design, fast loading, basic SEO, WhatsApp &amp; call buttons, an enquiry form and Google Maps.&#10;&#10;My business: ">Get a Website for Your Business <i class="ri-arrow-right-line"></i></a>
   </div>
 </section>
 
@@ -917,6 +929,49 @@ cf.addEventListener('submit',async e=>{e.preventDefault();const g=id=>document.g
   window.open('https://wa.me/918881310955?text='+encodeURIComponent(waText),'_blank');
  }
  fbtn.innerHTML=btnHTML;fbtn.disabled=false});
+
+
+/* ===== click anything -> matching message in the contact form ===== */
+(function(){
+ const ta=document.getElementById('fm'),sel=document.getElementById('fs'),fn=document.getElementById('fn'),contact=document.getElementById('contact');
+ const SV={
+  'Website Design & Development':['New Website','Hi Ayush, I need a modern, responsive website for my business, designed and developed from scratch (I can also share Figma/XD designs if needed).\n\nAbout my business: \nPages I need: '],
+  'WordPress, Shopify & Wix':['WordPress / Shopify / Wix Website','Hi Ayush, I am looking for a WordPress / Shopify / Wix website (or online store) with product setup and a smooth checkout.\n\nPlatform I prefer: \nNumber of products/pages: '],
+  'AI-Powered Custom Plugins':['Custom AI-Built Plugin','Hi Ayush, I need a custom WordPress plugin / feature that existing plugins do not offer.\n\nWhat it should do: '],
+  'Admin Panels & Dashboards':['Admin Panel / Dashboard','Hi Ayush, I need a custom admin panel / dashboard so my team can manage content, data and leads without touching code.\n\nWhat we need to manage: '],
+  'Speed, SEO & Optimisation':['SEO & Speed Optimisation','Hi Ayush, my website needs speed and SEO improvements: faster loading, better Google rankings and cross-browser fixes.\n\nMy website URL: '],
+  'Digital Marketing':['Digital Marketing','Hi Ayush, I want help with digital marketing: Google Business Profile, local SEO, social media and lead-generating landing pages.\n\nMy business: '],
+  'Hosting, Migration & Care':['Maintenance & Support','Hi Ayush, I need help with domain / hosting / migration and ongoing maintenance for my website.\n\nMy website URL: \nWhat I need help with: ']
+ };
+ function fill(msg,svc){
+  if(!ta||!msg)return;
+  ta.value=msg;
+  if(svc&&sel){const o=[...sel.options].find(x=>x.text===svc);if(o)sel.value=o.value}
+  ta.classList.remove('flash');void ta.offsetWidth;ta.classList.add('flash');
+ }
+ function go(){contact.scrollIntoView({behavior:'smooth'});setTimeout(()=>{(fn&&!fn.value?fn:ta).focus({preventScroll:true})},700)}
+ // buttons / links that already point to #contact
+ document.querySelectorAll('a[data-msg]').forEach(el=>el.addEventListener('click',()=>fill(el.dataset.msg,el.dataset.svc)));
+ // service cards
+ document.querySelectorAll('.sv').forEach(c=>{const t=c.querySelector('h3').textContent.trim(),d=SV[t];if(!d)return;
+  c.dataset.msg='1';c.setAttribute('role','button');c.tabIndex=0;c.insertAdjacentHTML('beforeend','<span class="enq">Enquire now <i class="ri-arrow-right-line"></i></span>');
+  const h=()=>{fill(d[1],d[0]);go()};c.addEventListener('click',h);c.addEventListener('keydown',e=>{if(e.key==='Enter')h()})});
+ // industry cards
+ document.querySelectorAll('.in').forEach(c=>{const t=c.querySelector('h3').textContent.trim(),f=c.querySelector('p').textContent.trim().replace(/\.$/,'');
+  const m='Hi Ayush, I need a website for my '+t+' business.\n\nFeatures I am interested in: '+f+'.\n\nBusiness name & location: ';
+  c.dataset.msg='1';c.setAttribute('role','button');c.tabIndex=0;c.insertAdjacentHTML('beforeend','<span class="enq">Get this website <i class="ri-arrow-right-line"></i></span>');
+  const h=()=>{fill(m,'New Website');go()};c.addEventListener('click',h);c.addEventListener('keydown',e=>{if(e.key==='Enter')h()})});
+ // project cards -> "Want one like this?"
+ document.querySelectorAll('.pj').forEach(c=>{const t=c.querySelector('h3').textContent.trim(),ty=c.querySelector('.ty').textContent.split('·')[0].trim(),lk=c.querySelector('.lk');if(!lk)return;
+  const admin=/admin/i.test(ty),ai=c.dataset.c.split(' ').includes('ai');
+  const m=admin?'Hi Ayush, I saw your '+t+' project and I need a similar admin panel / dashboard for my business.\n\nWhat we need to manage: '
+   :ai?'Hi Ayush, I saw your "'+t+'" work and I need something similar built for my website.\n\nWhat it should do: '
+   :'Hi Ayush, I saw '+t+' in your portfolio and I would like a similar '+ty.toLowerCase()+' website for my business.\n\nMy business: ';
+  const svc=admin?'Admin Panel / Dashboard':ai?'Custom AI-Built Plugin':'New Website';
+  const w=document.createElement('div');w.className='acts';lk.replaceWith(w);w.append(lk);
+  const b=document.createElement('button');b.type='button';b.className='like';b.innerHTML='<i class="ri-chat-3-line"></i> Want one like this?';
+  b.addEventListener('click',()=>{fill(m,svc);go()});w.append(b)});
+})();
 
 /* particles (gold) */
 const cv=document.getElementById('bg'),cx=cv.getContext('2d');let W,H,pts=[];
